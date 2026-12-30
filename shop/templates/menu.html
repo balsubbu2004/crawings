@@ -1,20 +1,11 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Menu{% endblock %}
 {% block content %}
-<h1>Our menu</h1>
-<p>Tap an item to order it on WhatsApp.</p>
-<nav class="jump" aria-label="Menu sections">
-{% for c in categories %}<a href="#c{{ c.id }}">{{ c.name }}</a>{% endfor %}
-</nav>
-<div class="menu">
-{% for c in categories %}
-  <section id="c{{ c.id }}">
-    <h2>{{ c.name }}</h2>
-    {% if c.note %}<p>{{ c.note }}</p>{% endif %}
-    <ul>{% for i in c.items.all %}
-      <li><a href="https://wa.me/919449524800?text={% filter urlencode %}Hi CraWings, I'd like to order {{ i.name }} ({{ c.name }}), ₹{{ i.price }}{% endfilter %}"><span>{{ i.name }}</span><span class="price">₹{{ i.price }}</span></a></li>
-    {% endfor %}</ul>
-  </section>
+<h1>What would you like?</h1>
+<div class="tiles">
+{% for g in groups %}
+  <a href="{% url 'category' g.slug %}">{% if g.photo %}<img src="{% static g.photo %}" alt="">{% else %}<span class="icon" aria-hidden="true">{{ g.icon }}</span>{% endif %}<strong>{{ g.name }}</strong></a>
 {% endfor %}
 </div>
 {% endblock %}

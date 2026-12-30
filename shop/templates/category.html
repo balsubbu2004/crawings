@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ group.name }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'menu' %}">Back to all types</a></p>
+<h1>{{ group.name }}</h1>
+{% if group.note %}<p>{{ group.note }}</p>{% endif %}
+{% if group.sizes %}
+  {% for flavour, prices in group.rows %}
+  <div class="card">
+    <h2>{{ flavour }}</h2>
+    <div class="sizes">
+    {% for size, item in prices %}
+      {% if item %}<div class="size">{{ size }}<b>₹{{ item.price }}</b><span data-item="{{ item.id }}" data-name="{{ flavour }}, {{ size }}"></span></div>{% else %}<span></span>{% endif %}
+    {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+{% else %}
+  {% for item in group.items %}
+  <div class="card row">
+    <span>{{ item.name }}<br><b>₹{{ item.price }}</b></span>
+    <span data-item="{{ item.id }}" data-name="{{ item.name }}"></span>
+  </div>
+  {% endfor %}
+{% endif %}
+<p><a class="button" href="{% url 'cart' %}">View cart</a></p>
+{% endblock %}

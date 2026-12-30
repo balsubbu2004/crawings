@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Your cart{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+<div id="empty" hidden><p>Your cart is empty.</p><a class="button" href="{% url 'menu' %}">Choose something</a></div>
+<div id="filled" hidden>
+  <div id="lines"></div>
+  <p class="total">Total: ₹<span id="total"></span></p>
+  <p id="delivery"></p>
+  <p><a href="{% url 'menu' %}">Add more items</a></p>
+  <form id="order">
+    <label>Your name<input name="name" required autocomplete="name"></label>
+    <label>Date needed<input name="date" type="date" required></label>
+    <label>Delivery address<textarea name="address" rows="2" required></textarea></label>
+    <label>Message on cake or other requests<textarea name="notes" rows="2"></textarea></label>
+    <button>Send order on WhatsApp</button>
+    <p>Your order is placed only after you press send in WhatsApp and we confirm it.</p>
+  </form>
+</div>
+{{ catalogue|json_script:"catalogue" }}
+{% endblock %}
