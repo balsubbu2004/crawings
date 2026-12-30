@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load static %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Let your cravings take flight</h1>
+    <p>Homemade eggless cakes, brownies, cookies and more, baked to order.</p>
+    <a class="button" href="{% url 'menu' %}">See the menu</a>
+    <a class="button plain" href="{% url 'contact' %}">Order a cake</a>
+  </div>
+  <img src="{% static 'shop/cake.jpg' %}" alt="Chocolate drip cake">
+</section>
+{% endblock %}
