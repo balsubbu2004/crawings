@@ -20,3 +20,34 @@ h2{color:var(--red);font-size:2rem;margin:.5rem 0 0}
 ul{list-style:none;padding:0}
 li{display:flex;justify-content:space-between;gap:1rem}
 footer{background:var(--pink);text-align:center;margin-top:2rem}
+
+/* Menu rows and section shortcuts */
+li a{display:flex;flex:1;justify-content:space-between;align-items:center;gap:1rem;min-height:48px;color:var(--ink);text-decoration:none;border-bottom:1px dashed var(--gold)}
+li:last-child a{border:0}
+li a:active{background:var(--pink)}
+.price{white-space:nowrap;font-weight:600;color:var(--red)}
+.jump{position:sticky;top:0;z-index:1;display:flex;gap:.5rem;overflow-x:auto;padding:.6rem 0;background:var(--cream)}
+.jump a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 1rem;border:1px solid var(--red);border-radius:99px;text-decoration:none}
+.menu section{scroll-margin-top:5rem}
+.order-bar{display:none}
+
+/* Phones */
+@media (max-width:640px){
+  header{justify-content:center;padding:.5rem 1rem}
+  header nav{display:flex;width:100%;justify-content:space-around}
+  header nav a{margin:0;padding:.6rem 1rem}
+  main{padding:.5rem 1rem}
+  h1{margin:.5rem 0}
+  .hero{flex-direction:column;align-items:stretch;gap:1rem;text-align:center}
+  .hero>*{flex:none}
+  .hero img{order:-1;width:100%;max-width:260px;align-self:center}
+  .button{display:block;text-align:center;margin:0 0 .6rem}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .order-bar{display:flex;gap:.6rem;position:fixed;left:0;right:0;bottom:0;z-index:2;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom));background:var(--cream);border-top:2px solid var(--gold)}
+  .order-bar .button{flex:1;margin:0}
+}
+
+/* Centre the WhatsApp and Call buttons on all screens */
+.order-bar{display:flex;justify-content:center;gap:.6rem}
+.order-bar .button{margin:0;max-width:220px}
+@media (min-width:641px){.order-bar{padding:1rem}}
