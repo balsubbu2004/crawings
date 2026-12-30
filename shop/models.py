@@ -39,6 +39,7 @@ class Order(models.Model):
     total = models.PositiveIntegerField()
     advance = models.PositiveIntegerField()
     utr = models.CharField("UPI reference", max_length=12, blank=True)
+    reuse_warning = models.CharField("Reused reference warning", max_length=200, blank=True)
     status = models.CharField(max_length=10, choices=STATUS, default="new")
     created = models.DateTimeField(auto_now_add=True)
 

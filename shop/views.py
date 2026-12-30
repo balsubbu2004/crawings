@@ -86,17 +86,27 @@ def cart(request):
     return render(request, "cart.html", {"catalogue": items, "form": form, "error": error,
         "percent": PaymentSettings.load().advance_percent})
 
+def whatsapp_message(order):
+    return "\n".join(["Hi CraWings, I'd like to order:",
+        *[f"{l.quantity} x {l.label} = ₹{l.price * l.quantity}" for l in order.lines.all()],
+        f"Total: ₹{order.total}", "",
+        f"Name: {order.name}", f"Date needed: {order.date_needed:%Y-%m-%d}",
+        f"Address: {order.address}", f"Notes: {order.notes or 'none'}",
+        f"Order No: {order.pk}", f"UPI reference: {order.utr}"])
+
 def pay(request, token):
     order, error = get_object_or_404(Order, token=token), ""
     if request.method == "POST" and order.status == "new":
         utr = request.POST.get("utr", "").replace(" ", "")
         if not (len(utr) == 12 and utr.isdigit()):
             error = "Enter the 12-digit UPI reference number from your payment app."
-        elif Order.objects.filter(utr=utr).exists():
+        elif used := Order.objects.filter(utr=utr).first():
+            order.reuse_warning = f"Tried reference {utr}, already used on order #{used.pk}"
+            order.save(update_fields=["reuse_warning"])
             error = "That reference number has already been used."
         else:
             order.utr, order.status = utr, "paid"
             order.save(update_fields=["utr", "status"])
             return redirect("pay", token=order.token)
     return render(request, "pay.html", {"order": order, "error": error,
-        "pay": PaymentSettings.load()})
+        "pay": PaymentSettings.load(), "message": whatsapp_message(order)})

@@ -20,11 +20,18 @@ class LineInline(admin.TabularInline):
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-    list_display = ["id", "name", "date_needed", "total", "advance", "utr", "status", "whatsapp"]
+    list_display = ["id", "name", "date_needed", "total", "advance", "utr", "status", "warning", "whatsapp"]
+    readonly_fields = ["reuse_warning"]
     list_filter = ["status", "date_needed"]
     search_fields = ["name", "phone", "utr"]
     inlines = [LineInline]
     actions = ["confirm"]
+
+    @admin.display(description="Warning")
+    def warning(self, order):
+        if not order.reuse_warning:
+            return ""
+        return format_html('<b style="color:#c00">⚠ {}</b>', order.reuse_warning)
 
     @admin.display(description="WhatsApp")
     def whatsapp(self, order):
