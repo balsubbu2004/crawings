@@ -30,7 +30,7 @@
   <p>Save this page's link to come back to it.</p>
 {% elif order.status == "paid" %}
   <p><b>We are checking your payment.</b> Your order is not confirmed until we reply.</p>
-  <a class="button" href="https://wa.me/919449524800?text={% filter urlencode %}Hi CraWings, I paid the advance for order #{{ order.pk }}. UPI reference: {{ order.utr }}{% endfilter %}">Tell us on WhatsApp</a>
+  <a class="button" href="https://wa.me/919449524800?text={{ message|urlencode:"" }}">Tell us on WhatsApp</a>
 {% else %}
   <p><b>Order status: {{ order.get_status_display }}</b></p>
 {% endif %}
