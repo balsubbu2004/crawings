@@ -1,4 +1,8 @@
 let cart = {};
+if (new URLSearchParams(location.search).has("new")) {  // order was saved: empty the cart
+  try { localStorage.removeItem("cart"); } catch (e) {}
+  history.replaceState(null, "", location.pathname);
+}
 try { cart = JSON.parse(localStorage.getItem("cart")) || {}; } catch (e) {}
 
 function save() {
@@ -70,18 +74,7 @@ document.addEventListener("click", e => {
 });
 
 const form = document.getElementById("order");
-if (form) {
-  const now = new Date();
-  form.date.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const items = Object.entries(cart).map(([id, q]) => `${q} x ${catalogue[id].label} = ₹${catalogue[id].price * q}`);
-    const message = ["Hi CraWings, I'd like to order:", ...items, `Total: ₹${total()}`, "",
-      `Name: ${form.elements.name.value}`, `Date needed: ${form.date.value}`,
-      `Address: ${form.address.value}`, `Notes: ${form.notes.value || "none"}`].join("\n");
-    location.href = "https://wa.me/919449524800?text=" + encodeURIComponent(message);
-  });
-}
+if (form) form.addEventListener("submit", () => form.elements.items.value = JSON.stringify(cart));
 
 window.addEventListener("pageshow", () => {  // also runs after the Back button
   try { cart = JSON.parse(localStorage.getItem("cart")) || {}; } catch (e) {}

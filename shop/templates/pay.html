@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Advance payment{% endblock %}
+{% block content %}
+<h1>Order #{{ order.pk }}</h1>
+<div class="card">
+  {% for l in order.lines.all %}<div>{{ l.quantity }} x {{ l.label }} (₹{{ l.price }} each)</div>{% endfor %}
+  <p class="total">Total: ₹{{ order.total }}</p>
+</div>
+{% if order.status == "new" %}
+  <h2>Pay at least ₹{{ order.advance }} to book</h2>
+  <p>{{ pay.refund_policy }}</p>
+  {% if pay.upi_id or pay.qr_data %}
+    <div class="card">
+      {% if pay.qr_data %}<img class="qr" src="{{ pay.qr_data }}" alt="UPI QR code">{% endif %}
+      {% if pay.upi_id %}
+      <p>Pay to <b>{{ pay.upi_id }}</b> ({{ pay.upi_name }})</p>
+      <button type="button" data-upi="{{ pay.upi_id }}" onclick="navigator.clipboard.writeText(this.dataset.upi).then(()=>this.textContent='Copied')">Copy UPI ID</button>
+      {% endif %}
+      <p>Scan the QR code (on the same phone, save a screenshot and open it in your UPI app) or use the UPI ID. Pay, then enter the reference number (UTR) below.</p>
+    </div>
+    <form method="post">
+      {% csrf_token %}
+      <p class="error">{{ error }}</p>
+      <label>12-digit UPI reference number<input name="utr" inputmode="numeric" maxlength="14" required></label>
+      <button>I have paid</button>
+    </form>
+  {% else %}
+    <p>Message us on WhatsApp for payment details.</p>
+  {% endif %}
+  <p>Save this page's link to come back to it.</p>
+{% elif order.status == "paid" %}
+  <p><b>We are checking your payment.</b> Your order is not confirmed until we reply.</p>
+  <a class="button" href="https://wa.me/919449524800?text={% filter urlencode %}Hi CraWings, I paid the advance for order #{{ order.pk }}. UPI reference: {{ order.utr }}{% endfilter %}">Tell us on WhatsApp</a>
+{% else %}
+  <p><b>Order status: {{ order.get_status_display }}</b></p>
+{% endif %}
+{% endblock %}

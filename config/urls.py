@@ -9,5 +9,6 @@ urlpatterns = [
     path("menu/", views.menu, name="menu"),
     path("menu/<slug:slug>/", views.category, name="category"),
     path("cart/", views.cart, name="cart"),
+    path("pay/<uuid:token>/", views.pay, name="pay"),
     path("contact/", TemplateView.as_view(template_name="contact.html"), name="contact"),
 ]

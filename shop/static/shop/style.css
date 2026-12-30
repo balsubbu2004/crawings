@@ -47,3 +47,6 @@ footer{background:var(--pink);text-align:center;margin-top:2rem}
   .order-bar{position:fixed;left:0;right:0;bottom:0;z-index:2;padding:.6rem .7rem calc(.6rem + env(safe-area-inset-bottom));background:var(--cream);border-top:2px solid var(--gold)}
   .order-bar .button{flex:1;padding-left:.3rem;padding-right:.3rem}
 }
+.error,.errorlist{color:var(--red);font-weight:600}
+.qr{display:block;width:100%;max-width:240px;margin:auto}
+form input,form textarea{margin-top:.2rem}

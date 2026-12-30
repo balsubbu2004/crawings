@@ -8,13 +8,12 @@
   <p class="total">Total: ₹<span id="total"></span></p>
   <p id="delivery"></p>
   <p><a href="{% url 'menu' %}">Add more items</a></p>
-  <form id="order">
-    <label>Your name<input name="name" required autocomplete="name"></label>
-    <label>Date needed<input name="date" type="date" required></label>
-    <label>Delivery address<textarea name="address" rows="2" required></textarea></label>
-    <label>Message on cake or other requests<textarea name="notes" rows="2"></textarea></label>
-    <button>Send order on WhatsApp</button>
-    <p>Your order is placed only after you press send in WhatsApp and we confirm it.</p>
+  <form id="order" method="post">
+    {% csrf_token %}<input type="hidden" name="items">
+    <p class="error">{{ error }}</p>
+    {{ form.as_p }}
+    <p>A {{ percent }}% advance by UPI is needed to book your order.</p>
+    <button>Continue to payment</button>
   </form>
 </div>
 {{ catalogue|json_script:"catalogue" }}
